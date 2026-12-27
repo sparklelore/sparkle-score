@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from statistics import mean
 
 # §4 Engine weights (Table 1), proportional to estimated daily use.
@@ -68,12 +69,21 @@ def _unknown_value(questions: list[dict]) -> float:
     return mean(math.exp(-DECAY * (p - 1)) for p in known) if known else math.exp(-2 * DECAY)
 
 
+def names_product(question: str, product: str) -> bool:
+    """§10: does the question name the product? Every word of the product's name appears in the question."""
+    words = lambda t: set(re.findall(r"[a-z0-9]+", t.lower()))
+    name = {w for w in words(product) if len(w) > 2}
+    return bool(name) and name <= words(question)
+
+
 def day_score(questions: list[dict], product: str, cap: bool = True) -> dict:
     """§2 Eq. 1 for one product on one day: the score, its Google and AI parts, and points per question.
 
-    §10: questions that name a product are excluded from the set before scoring (do it when building `questions`).
+    §10: a question that names the product is left out of this product's score (numerator and denominator);
+    the other products are still scored on it. Question weights are computed on the whole set.
     """
     W = question_weights(questions, cap)
+    questions = [x for x in questions if not names_product(x["q"], product)]
     unk = _unknown_value(questions)
     num = den = gnum = gden = anum = aden = 0.0
     per_q = []

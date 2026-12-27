@@ -99,11 +99,11 @@ The trend is chain-linked: each daily change ΔS<sub>t</sub> is computed on Q<su
 
 ## 10. Exclusions
 
-A question naming any product is left out, so no product gains attention from its own name. Questions added by the founder are tracked but excluded. Visits, clicks and advertising spend are not inputs. The score is never capped; blocked AI crawlers or a homepage unreadable without JavaScript are reported as a separate warning.
+A question that names a product is left out of that product's score, so no product gains attention from its own name; the other products are still scored on it. Questions added by the founder are tracked but excluded. Visits, clicks and advertising spend are not inputs. The score is never capped; blocked AI crawlers or a homepage unreadable without JavaScript are reported as a separate warning.
 
 ## 11. Properties
 
-(i) Boundedness: 0 ≤ S ≤ 100, since 0 ≤ v ≤ 1. (ii) Monotonicity: a better position never lowers S, since v is non-increasing in k and the weights do not depend on p. (iii) Common basis: all products in a market are scored on the same Q with the same weights. (iv) Invariance: the founder's competitor list affects which products are displayed, not S. (v) Set-change neutrality: by §9.
+(i) Boundedness: 0 ≤ S ≤ 100, since 0 ≤ v ≤ 1. (ii) Monotonicity: a better position never lowers S, since v is non-increasing in k and the weights do not depend on p. (iii) Common basis: all products in a market are scored on the same Q with the same weights, less any question that names the product itself (§10). (iv) Invariance: the founder's competitor list affects which products are displayed, not S. (v) Set-change neutrality: by §9.
 
 ## 12. Worked example
 

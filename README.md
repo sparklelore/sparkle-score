@@ -14,7 +14,7 @@ For each buyer question in a market, every place it is answered counts:
 - **Places more people use count more:** Google 0.70, AI Overview 0.12, ChatGPT 0.10, Gemini 0.04, Claude 0.02, AI Mode 0.02.
 - **The top spot counts more than the tenth:** Google by published click-through rates, AI answers by `exp(-0.16 (place - 1))`.
 
-The score is what a product gets divided by what the top spot everywhere would get, averaged over seven days. Questions that name a product, visits and ad spend never count.
+The score is what a product gets divided by what the top spot everywhere would get, averaged over seven days. A question that names a product doesn't count for that product; visits and ad spend never count.
 
 ## Try it
 
