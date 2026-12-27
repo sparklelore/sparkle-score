@@ -1,6 +1,6 @@
 # The Sparkle Score: a demand-weighted measure of product visibility in search and generative AI answers
 
-Sparklelore · December 2026 · Online version with figures: https://sparklelore.com/sparkle-score
+Sparklelore · December 2026 · Online version: https://sparklelore.com/sparkle-score
 
 This text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it with credit to Sparklelore.
 
@@ -28,11 +28,19 @@ where E<sub>q,t</sub> is the set of engines that answered q on day t. The report
 
 Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule.
 
+<p align="center"><img src="figures/fig1.svg" alt="Figure 1" width="660"></p>
+
+*Figure 1. Computation of the Sparkle Score for one product on one day.*
+
 ## 3. Question weights
 
 $$w_q = \left(1 + \log_2(1 + n_q)\right) \cdot h_q \qquad (2)$$
 
 where n<sub>q</sub> is the average monthly US search volume (Google Keyword Planner), h<sub>q</sub> = ½ for learning questions and 1 otherwise. No question may exceed 2/|Q| of the total weight; the excess is redistributed proportionally, iterated to convergence. The logarithm bounds the influence of high-volume queries.
+
+<p align="center"><img src="figures/fig2.svg" alt="Figure 2" width="660"></p>
+
+*Figure 2. Question weight as a function of monthly search volume. Dashed: learning questions ($h_q = ½$).*
 
 ## 4. Engine weights
 
@@ -49,6 +57,10 @@ w<sub>e</sub> is proportional to each engine's estimated daily use (Table 1) [7]
 | Claude | 0.02 | A few percent of AI chatbot traffic |
 | Google AI Mode | 0.02 | 100 million monthly users (Google, July 2025) |
 
+<p align="center"><img src="figures/fig3.svg" alt="Figure 3" width="660"></p>
+
+*Figure 3. Engine weights $w_e$ (Table 1).*
+
 ## 5. Value functions
 
 **Google.** v(k) = c(k) / c(1), where c(k) is the published organic click-through rate at position k [2]; positions 11–20 are extrapolated geometrically with ratio c(10)/c(9); v = 0 for k > 20 (Table 2).
@@ -64,6 +76,10 @@ w<sub>e</sub> is proportional to each engine's estimated daily use (Table 1) [7]
 $$v(k) = e^{-0.16\,(k - 1)} \qquad (3)$$
 
 where k is the product's order of first mention among the products named, an exponential position-attention decay following [3]. A product named or cited counts as shown; an unknown k takes the mean of the day's known values; not shown gives v = 0.
+
+<p align="center"><img src="figures/fig4.svg" alt="Figure 4" width="660"></p>
+
+*Figure 4. Value by position: Google results (points, [2]) and AI answers (line, Eq. 3).*
 
 ## 6. Market and question set
 
@@ -97,6 +113,10 @@ The ± range is computed by a two-stage bootstrap [5] with 200 replicates, each 
 
 The trend is chain-linked: each daily change ΔS<sub>t</sub> is computed on Q<sub>t</sub> ∩ Q<sub>t−1</sub>, and the series is anchored to the current score. Question-set renewal therefore never appears as a gain or a loss.
 
+<p align="center"><img src="figures/fig5.svg" alt="Figure 5" width="660"></p>
+
+*Figure 5. Chain-linking: a change in the question set (day $t$) moves the raw score but not the reported trend.*
+
 ## 10. Exclusions
 
 A question that names a product is left out of that product's score, so no product gains attention from its own name; the other products are still scored on it. Questions added by the founder are tracked but excluded. Visits, clicks and advertising spend are not inputs. The score is never capped; blocked AI crawlers or a homepage unreadable without JavaScript are reported as a separate warning.
@@ -124,6 +144,10 @@ Lantern Notes' points left on the table: "lecture notes app" is worth up to 100 
 A real question set has 10 to 20 questions, where no question carries more than twice the average share; this two-question example leaves that rule out.
 
 Run it: `python sparkle_score.py examples/worked_example.json`
+
+<p align="center"><img src="figures/fig6.svg" alt="Figure 6" width="660"></p>
+
+*Figure 6. Worked example: points per question, and points left on the table.*
 
 ## 13. Limitations
 

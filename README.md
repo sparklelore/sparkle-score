@@ -1,5 +1,7 @@
 # Sparkle Score
 
+<p align="center"><img src="figures/fig1.svg" alt="How the Sparkle Score is computed for one product on one day" width="680"></p>
+
 An open method for one number, 0 to 100: how much of the attention from Google and AI answers (ChatGPT, Gemini, Claude, Google's AI Overview and AI Mode) goes to a product, scored the same way for every competitor.
 
 - **Whitepaper:** [WHITEPAPER.md](WHITEPAPER.md), also at [sparklelore.com/sparkle-score](https://sparklelore.com/sparkle-score)
