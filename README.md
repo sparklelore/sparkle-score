@@ -1,0 +1,42 @@
+# Sparkle Score
+
+An open method for one number, 0 to 100: how much of the attention from Google and AI answers (ChatGPT, Gemini, Claude, Google's AI Overview and AI Mode) goes to a product, scored the same way for every competitor.
+
+- **Whitepaper:** [WHITEPAPER.md](WHITEPAPER.md), also at [sparklelore.com/sparkle-score](https://sparklelore.com/sparkle-score)
+- **Reference implementation:** [sparkle_score.py](sparkle_score.py), Python standard library only
+- **Live data:** [Who AI recommends, updated daily](https://sparklelore.com/ai-picks/), scored with this method
+
+## How it works
+
+For each buyer question in a market, every place it is answered counts:
+
+- **Questions more people ask count more:** `1 + log2(1 + monthly searches)`, and no question carries more than twice the average share.
+- **Places more people use count more:** Google 0.70, AI Overview 0.12, ChatGPT 0.10, Gemini 0.04, Claude 0.02, AI Mode 0.02.
+- **The top spot counts more than the tenth:** Google by published click-through rates, AI answers by `exp(-0.16 (place - 1))`.
+
+The score is what a product gets divided by what the top spot everywhere would get, averaged over seven days. Questions that name a product, visits and ad spend never count.
+
+## Try it
+
+```
+python sparkle_score.py examples/worked_example.json
+```
+
+```
+Lantern Notes: 21  (Google 17, AI 48)
+   44 points left on “lecture notes app”
+   35 points left on “best note taking app for students”
+Inkwell: 62  (Google 58, AI 88)
+   38 points left on “lecture notes app”
+```
+
+This is the whitepaper's worked example (§12). Run the checks with `python -m pytest tests`.
+
+## Get your own score
+
+The free check at [sparklelore.com](https://sparklelore.com/#brief) gives any website a quick Sparkle Score in about a minute. [Sparklelore](https://sparklelore.com) checks 10 to 20 questions every day and turns the biggest gaps into tasks.
+
+## License
+
+- Code (`sparkle_score.py`, `tests/`, `examples/`): [MIT](LICENSE)
+- Whitepaper (`WHITEPAPER.md`): [CC BY 4.0](LICENSE-CC-BY-4.0.md). Reuse it, credit Sparklelore.

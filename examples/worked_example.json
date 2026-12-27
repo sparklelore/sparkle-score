@@ -1,0 +1,11 @@
+{
+  "about": "Whitepaper §12: Lantern Notes and Inkwell, made-up note-taking apps for students. One day, two questions, two engines. The 2/|Q| cap is off because this two-question example leaves that rule out.",
+  "cap": false,
+  "products": ["Lantern Notes", "Inkwell"],
+  "questions": [
+    {"q": "best note taking app for students", "searches": 2400,
+     "answers": {"google": {"Inkwell": 1, "Lantern Notes": 3}, "chatgpt": {"Inkwell": 1, "Lantern Notes": 2}}},
+    {"q": "lecture notes app", "searches": 390,
+     "answers": {"google": {"Inkwell": 10}, "chatgpt": {"Inkwell": 3}}}
+  ]
+}

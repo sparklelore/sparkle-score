@@ -1,0 +1,145 @@
+# The Sparkle Score: a demand-weighted measure of product visibility in search and generative AI answers
+
+Sparklelore · December 2026 · Online version with figures: https://sparklelore.com/sparkle-score
+
+This text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it with credit to Sparklelore.
+
+**Abstract.** The Sparkle Score S ∈ [0, 100] measures the attention a product receives from its market's search results and generative AI answers, relative to the maximum attainable. It is a demand-weighted and engine-weighted form of normalized discounted cumulative gain (nDCG) [1], computed daily over a fixed question set and averaged over seven days.
+
+## 1. Introduction
+
+Buyers now look for products in two places: search results and generative AI answers. Each has established measures; none covers both.
+
+Search visibility is measured by rank tracking: a site's position for a set of keywords, often summarised as a visibility index that weights each position by its expected click-through rate [2]. Such indices cover search results only.
+
+Visibility in AI answers is measured by AI visibility tools as mention rate or share of voice: the fraction of sampled answers that name a brand. These measures usually weight every prompt and every engine equally, ignore where in the answer a product appears, and depend on which prompts are chosen. Because answers vary between runs, a single measurement is unreliable [6]. Research on generative engine optimisation measures a source's visibility within an answer with position-weighted impression metrics [3].
+
+Information retrieval offers a principled way to combine position and relevance, discounted cumulative gain [1]. Marketing science offers a principled way to choose what to measure: the buying situations, or category entry points, in which buyers think of a category [4].
+
+This paper combines them in the Sparkle Score: one 0–100 measure over search results and AI answers, weighted by search demand and engine use, discounted by position, and computed for every product in a market on the same question set. §2–§10 define it, §11 states its properties, §12 gives a worked example and §13 its limitations.
+
+## 2. Definition
+
+Let Q be the market's question set and E the engines: Google results, Google AI Overview, Google AI Mode, ChatGPT, Gemini and Claude. For product p on day t:
+
+$$S_{p,t} = 100 \cdot \frac{\sum_{q \in Q} \sum_{e \in E_{q,t}} w_q\, w_e\, v_p(q, e)}{\sum_{q \in Q} \sum_{e \in E_{q,t}} w_q\, w_e} \qquad (1)$$
+
+where E<sub>q,t</sub> is the set of engines that answered q on day t. The reported score is the mean of S<sub>p,t</sub> over the last seven days. The Google part and the AI part are the same ratio restricted to Google results and to the AI engines, respectively.
+
+Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule.
+
+## 3. Question weights
+
+$$w_q = \left(1 + \log_2(1 + n_q)\right) \cdot h_q \qquad (2)$$
+
+where n<sub>q</sub> is the average monthly US search volume (Google Keyword Planner), h<sub>q</sub> = ½ for learning questions and 1 otherwise. No question may exceed 2/|Q| of the total weight; the excess is redistributed proportionally, iterated to convergence. The logarithm bounds the influence of high-volume queries.
+
+## 4. Engine weights
+
+w<sub>e</sub> is proportional to each engine's estimated daily use (Table 1) [7], reviewed every six months. For the AI Overview, w<sub>aio,q</sub> = 0.12 · r<sub>q</sub>, where r<sub>q</sub> is the share of the last 30 days on which Google displayed an Overview for q.
+
+**Table 1.** Engine weights and evidence.
+
+| Engine | Weight | Evidence |
+|---|---|---|
+| Google results | 0.70 | About 14 billion searches a day |
+| Google AI Overview | 0.12 | Shown on about 13–25% of Google searches |
+| ChatGPT | 0.10 | 2.5 billion prompts a day (OpenAI, July 2025), about a fifth of them search-like |
+| Gemini | 0.04 | About 30% of AI chatbot web traffic (Similarweb, 2026) |
+| Claude | 0.02 | A few percent of AI chatbot traffic |
+| Google AI Mode | 0.02 | 100 million monthly users (Google, July 2025) |
+
+## 5. Value functions
+
+**Google.** v(k) = c(k) / c(1), where c(k) is the published organic click-through rate at position k [2]; positions 11–20 are extrapolated geometrically with ratio c(10)/c(9); v = 0 for k > 20 (Table 2).
+
+**Table 2.** Google value by position.
+
+| Place | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 15 | 20 | below 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v | 1.00 | 0.50 | 0.31 | 0.20 | 0.14 | 0.10 | 0.07 | 0.06 | 0.05 | 0.04 | 0.02 | 0.01 | 0 |
+
+**AI answers.**
+
+$$v(k) = e^{-0.16\,(k - 1)} \qquad (3)$$
+
+where k is the product's order of first mention among the products named, an exponential position-attention decay following [3]. A product named or cited counts as shown; an unknown k takes the mean of the day's known values; not shown gives v = 0.
+
+## 6. Market and question set
+
+1. From the product's profile, name the 2–3 markets it could serve and the lines it does not cross ("What ‹product› is not"). The founder picks the market and can edit those lines.
+2. Gather candidate questions: phrasings drawn from the profile, real Google searches with their monthly volume, and the searches Google already shows the product for (Search Console).
+3. Keep a candidate only if it fits the chosen market and its lines, is in English, and names no product.
+4. Ask ChatGPT each candidate. A question enters the set when the answer names two or more products, including one of the founder's competitors or a product that does the same job.
+5. Competitors are the founder's list, always shown, plus the products the answers keep recommending in their place.
+6. A question the founder marks "Not my market" stays in this month's score and is reviewed in next month's renewal.
+
+**Table 3.** Question set quotas by buyer stage.
+
+| Buyer stage | Share | For example |
+|---|---|---|
+| Choosing a tool | 40% | "best ‹category› tool" |
+| Comparing | 30% | "‹category› tool comparison" |
+| Solving a problem | 20% | "how do I ‹job›" |
+| Learning | 10% | "what is ‹category›" |
+
+Questions are sampled by buying situation, following the category entry point framework [4]. The set is renewed monthly; a candidate replaces a question only after exceeding its search volume for three consecutive months, and at most 20% of the set changes per month.
+
+## 7. Missing data
+
+A failed answer is replaced by the same question's answer from up to two days earlier; beyond that, the (q, e) pair is excluded from both numerator and denominator. An Overview not displayed is not missing data; it is handled through r<sub>q</sub> (§4).
+
+## 8. Uncertainty
+
+The ± range is computed by a two-stage bootstrap [5] with 200 replicates, each resampling questions with replacement and, for each question, a day within the seven-day window. The reported ± is half the width of the 5th–95th percentile interval. A change is marked ▲ or ▼ only when |ΔS| exceeds ±. Repeated measurement follows [6].
+
+## 9. Comparability over time
+
+The trend is chain-linked: each daily change ΔS<sub>t</sub> is computed on Q<sub>t</sub> ∩ Q<sub>t−1</sub>, and the series is anchored to the current score. Question-set renewal therefore never appears as a gain or a loss.
+
+## 10. Exclusions
+
+A question naming any product is left out, so no product gains attention from its own name. Questions added by the founder are tracked but excluded. Visits, clicks and advertising spend are not inputs. The score is never capped; blocked AI crawlers or a homepage unreadable without JavaScript are reported as a separate warning.
+
+## 11. Properties
+
+(i) Boundedness: 0 ≤ S ≤ 100, since 0 ≤ v ≤ 1. (ii) Monotonicity: a better position never lowers S, since v is non-increasing in k and the weights do not depend on p. (iii) Common basis: all products in a market are scored on the same Q with the same weights. (iv) Invariance: the founder's competitor list affects which products are displayed, not S. (v) Set-change neutrality: by §9.
+
+## 12. Worked example
+
+Lantern Notes and Inkwell are made-up note-taking apps for students. One day, with two questions and two engines:
+
+| Question | Searches a month | w<sub>q</sub> | Lantern Notes | Inkwell |
+|---|---|---|---|---|
+| "best note taking app for students" | 2,400 | 12.23 | Google #3 (0.31) · ChatGPT names it second (0.85) | Google #1 (1.0) · ChatGPT names it first (1.0) |
+| "lecture notes app" | 390 | 9.61 | Not in Google's top 20 (0) · ChatGPT doesn't name it (0) | Google #10 (0.04) · ChatGPT names it third (0.73) |
+
+With Google (0.70) and ChatGPT (0.10), the most a product can win is (12.23 + 9.61) × 0.80 = 17.47.
+
+- Lantern Notes: 12.23 × (0.70 × 0.31 + 0.10 × 0.85) = 3.70, so 100 × 3.70 ÷ 17.47 = **21**.
+- Inkwell: 12.23 × 0.80 + 9.61 × (0.70 × 0.04 + 0.10 × 0.73) = 10.76, so 100 × 10.76 ÷ 17.47 = **62**.
+
+Lantern Notes' points left on the table: "lecture notes app" is worth up to 100 × 9.61 × 0.80 ÷ 17.47 = **44 points**.
+
+A real question set has 10 to 20 questions, where no question carries more than twice the average share; this two-question example leaves that rule out.
+
+Run it: `python sparkle_score.py examples/worked_example.json`
+
+## 13. Limitations
+
+- The IAB's framework for AI visibility (2026) has four layers: presence, prominence, portrayal and persuasion. The Sparkle Score measures the first two. How AI describes you, and whether that persuades buyers, are separate questions.
+- Not traffic: visits depend on your page and your price. Track them separately.
+- Not comparable across markets: a 40 in note-taking apps and a 40 in payroll software come from different questions.
+- Not a forecast: it measures being shown today.
+- Search volume comes from Google; it stands in for how often the same need is asked in AI, which no one publishes per question.
+- A product named in an AI answer counts as shown whether the answer recommends it or not.
+
+## References
+
+1. Järvelin, K. & Kekäläinen, J. (2002). Cumulated gain-based evaluation of IR techniques. *ACM Transactions on Information Systems* 20(4).
+2. Advanced Web Ranking. Google Organic CTR, Google US, all devices, unbranded queries, July 2026.
+3. Aggarwal, P. et al. (2024). GEO: Generative Engine Optimization. *Proc. ACM SIGKDD*.
+4. Romaniuk, J. & Sharp, B. (2016). *How Brands Grow: Part 2*. Oxford University Press.
+5. Efron, B. & Tibshirani, R. (1993). *An Introduction to the Bootstrap*. Chapman & Hall.
+6. Schulte, J., Bleeker, M. & Kaufmann, P. (2026). Don't Measure Once: Measuring Visibility in AI Search (GEO). arXiv:2604.07585.
+7. Usage sources for §4: OpenAI via Axios (July 2025); Similarweb (2026); Alphabet Q2 2025 earnings call; Pew Research Center (July 2025).
