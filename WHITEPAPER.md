@@ -103,13 +103,14 @@ Questions are sampled by buying situation, following the category entry point fr
 
 ### 6.1 Category markets
 
-A market can be a category of products rather than one founder's product. The Sparkle Index uses this form: each sub-category of the Sparklelore AI marketing map is a market, and every company on the map is scored in its sub-category.
+A market can be any set of products rather than one founder's product. The Sparkle Index uses this form: each sub-category of the Sparklelore AI marketing map is a market, and every company on the map is scored in its sub-category.
 
-1. Seed the category with two or three short phrases for the job its products do.
-2. Gather related Google searches with their average monthly US search volume (Google Keyword Planner).
+1. For each product in the market, gather the Google searches that Google Keyword Planner suggests for its website, with their average monthly US search volume.
+2. Keep a search only if it is suggested for at least two products' websites.
 3. Keep searches that look for a tool and name no product; drop learning, how-to and definition searches.
 4. The question set is the six qualifying searches with the highest volume. A category with fewer than six is reported as counts (named, not named), not as a score.
 5. A product named in an answer is matched to the map by its website, then by its name. Products not on the map are scored like any other.
+6. A product whose website is not in the market's language is not scored and is reported as not measured.
 
 Steps 1 and 4–6 of §6 and the quotas of Table 3 do not apply: there is no founder or competitor list, and every question is a choosing-a-tool question. The renewal rule of §6 applies unchanged.
 
