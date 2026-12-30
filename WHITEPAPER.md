@@ -112,7 +112,7 @@ A market can be any set of products rather than one founder's product. The Spark
 5. A product named in an answer is matched to the map by its website, then by its name. Products not on the map are scored like any other.
 6. A product whose website is not in the market's language is not scored and is reported as not measured.
 
-Steps 1 and 4–6 of §6 and the quotas of Table 3 do not apply: there is no founder or competitor list, and every question is a choosing-a-tool question. The renewal rule of §6 applies unchanged.
+Steps 1, 5 and 6 of §6 and the quotas of Table 3 do not apply: there is no founder or competitor list, and every question is a choosing-a-tool question. Step 4 applies: a search enters the set only when the answer names two or more products in the market. The renewal rule of §6 applies unchanged.
 
 ## 7. Missing data
 
