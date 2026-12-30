@@ -1,10 +1,10 @@
 # The Sparkle Score: a demand-weighted measure of product visibility in search and generative AI answers
 
-Sparklelore · December 2026 · Online version: https://sparklelore.com/sparkle-score
+Sparklelore · December 2026 · Version 1.1 · Online version: https://sparklelore.com/sparkle-score
 
 This text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it with credit to Sparklelore.
 
-**Abstract.** The Sparkle Score S ∈ [0, 100] measures the attention a product receives from its market's search results and generative AI answers, relative to the maximum attainable. It is a demand-weighted and engine-weighted form of normalized discounted cumulative gain (nDCG) [1], computed daily over a fixed question set and averaged over seven days.
+**Abstract.** The Sparkle Score S ∈ [0, 100] measures the attention a product receives from its market's search results and generative AI answers, relative to the maximum attainable. It is a demand-weighted and engine-weighted form of normalized discounted cumulative gain (nDCG) [1], computed daily over a fixed question set and averaged over seven days, or weekly and averaged over four weeks (§9.1).
 
 ## 1. Introduction
 
@@ -26,7 +26,7 @@ $$S_{p,t} = 100 \cdot \frac{\sum_{q \in Q} \sum_{e \in E_{q,t}} w_q\, w_e\, v_p(
 
 where E<sub>q,t</sub> is the set of engines that answered q on day t. The reported score is the mean of S<sub>p,t</sub> over the last seven days. The Google part and the AI part are the same ratio restricted to Google results and to the AI engines, respectively.
 
-Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule.
+Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule. A market can also be a category with no founder: the Sparkle Index scores every company on the Sparklelore AI marketing map within its sub-category (§6.1).
 
 <p align="center"><img src="figures/fig1.svg" alt="Figure 1" width="660"></p>
 
@@ -101,6 +101,18 @@ where k is the product's order of first mention among the products named, an exp
 
 Questions are sampled by buying situation, following the category entry point framework [4]. The set is renewed monthly; a candidate replaces a question only after exceeding its search volume for three consecutive months, and at most 20% of the set changes per month.
 
+### 6.1 Category markets
+
+A market can be a category of products rather than one founder's product. The Sparkle Index uses this form: each sub-category of the Sparklelore AI marketing map is a market, and every company on the map is scored in its sub-category.
+
+1. Seed the category with two or three short phrases for the job its products do.
+2. Gather related Google searches with their average monthly US search volume (Google Keyword Planner).
+3. Keep searches that look for a tool and name no product; drop learning, how-to and definition searches.
+4. The question set is the six qualifying searches with the highest volume. A category with fewer than six is reported as counts (named, not named), not as a score.
+5. A product named in an answer is matched to the map by its website, then by its name. Products not on the map are scored like any other.
+
+Steps 1 and 4–6 of §6 and the quotas of Table 3 do not apply: there is no founder or competitor list, and every question is a choosing-a-tool question. The renewal rule of §6 applies unchanged.
+
 ## 7. Missing data
 
 A failed answer is replaced by the same question's answer from up to two days earlier; beyond that, the (q, e) pair is excluded from both numerator and denominator. An Overview not displayed is not missing data; it is handled through r<sub>q</sub> (§4).
@@ -116,6 +128,10 @@ The trend is chain-linked: each daily change ΔS<sub>t</sub> is computed on Q<su
 <p align="center"><img src="figures/fig5.svg" alt="Figure 5" width="660"></p>
 
 *Figure 5. Chain-linking: a change in the question set (day $t$) moves the raw score but not the reported trend.*
+
+### 9.1 Weekly form
+
+In the weekly form each question is asked once a week on each engine, and week w takes the place of day t in (1). The reported score is the mean over the last four weeks. A failed answer is replaced by the previous week's answer (§7); the bootstrap (§8) resamples a week within the four-week window; chain-linking (§9) runs week to week; r<sub>q</sub> (§4) is the share of the last four weekly checks on which Google displayed an Overview. The Sparkle Index uses the weekly form.
 
 ## 10. Exclusions
 

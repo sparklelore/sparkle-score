@@ -6,6 +6,7 @@ An open method for one number, 0 to 100: how much of the attention from Google a
 
 - **Whitepaper:** [WHITEPAPER.md](WHITEPAPER.md), also at [sparklelore.com/sparkle-score](https://sparklelore.com/sparkle-score)
 - **Reference implementation:** [sparkle_score.py](sparkle_score.py), Python standard library only
+- **Version 1.1** (December 2026): adds category markets (§6.1) and a weekly form (§9.1), used by the Sparkle Index
 - **Live data:** [Who AI recommends, updated daily](https://sparklelore.com/ai-picks/), scored with this method
 
 ## How it works
