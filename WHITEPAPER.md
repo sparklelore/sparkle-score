@@ -26,7 +26,7 @@ $$S_{p,t} = 100 \cdot \frac{\sum_{q \in Q} \sum_{e \in E_{q,t}} w_q\, w_e\, v_p(
 
 where E<sub>q,t</sub> is the set of engines that answered q on day t. The reported score is the mean of S<sub>p,t</sub> over the last seven days. The Google part and the AI part are the same ratio restricted to Google results and to the AI engines, respectively.
 
-Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule. A market can also be a category with no founder: the Sparkle Index scores every company on the Sparklelore AI marketing map within its sub-category (§6.1).
+Each product is scored within one market, chosen by its founder from the markets its profile fits; every product in that market is scored on the same question set, chosen by rule. A market can also be a category with no founder: the Sparkle Index scores every company on the Sparklelore AI marketing map within its group of the map (§6.1).
 
 <p align="center"><img src="figures/fig1.svg" alt="Figure 1" width="660"></p>
 
@@ -103,16 +103,18 @@ Questions are sampled by buying situation, following the category entry point fr
 
 ### 6.1 Category markets
 
-A market can be any set of products rather than one founder's product. The Sparkle Index uses this form: each sub-category of the Sparklelore AI marketing map is a market, and every company on the map is scored in its sub-category.
+A market can be any set of products rather than one founder's product. The Sparkle Index uses this form: a group of the Sparklelore AI marketing map is a market.
 
-1. For each product in the market, gather the Google searches that Google Keyword Planner suggests for its website, with their average monthly US search volume.
-2. Keep a search only if it is suggested for at least two products' websites.
-3. Keep searches that look for a tool and name no product; drop learning, how-to and definition searches.
-4. The question set is the six qualifying searches with the highest volume. A category with fewer than six is reported as counts (named, not named), not as a score.
-5. A product named in an answer is matched to the map by its website, then by its name. Products not on the map are scored like any other.
-6. A product whose website is not in the market's language is not scored and is reported as not measured.
+1. **Phrases.** Collect the 2–4 word phrases that appear in the homepage title or description of at least 10 of the market's companies, at least three times as often as in a sample of other companies on the map. Leave out phrases that name a product.
+2. **Questions.** For each phrase, collect the questions people posted on Reddit or X in the past two years, and those Google lists under "People also ask", all found through Google search. Keep questions that ask for a product.
+3. **Needs.** Questions that ask for the same kind of product for the same job form a need. A need counts when at least two separate posts or listings ask it. Its question is one of them, word for word. One language-model call does the grouping; it only groups and picks, and never rewrites a question.
+4. **Weight.** Each question is weighted by the average monthly US Google search volume (Google Keyword Planner) of the highest-volume phrase taken from its need's own questions that ends in "tool", "platform", "software", "tracker" or "checker". A question with no such phrase gets 10, the lowest volume Keyword Planner reports.
+5. **No product names.** A question that names a product is left out.
+6. **Entry test.** A question enters the set only when the answer names two or more companies on the map, in any group. A company whose name is an industry term or a word of the question counts only when its website is named.
+7. **The set** is the qualifying needs asked most often, at most six. A market may have fewer; one with none is reported as counts (named, not named), not as a score. The cap will be raised as more needs qualify, with a version note.
+8. A product named in an answer is matched to the map by its website, then by its name. Products not on the map are scored like any other. A product whose website is not in the market's language is not scored and is reported as not measured.
 
-Steps 1, 5 and 6 of §6 and the quotas of Table 3 do not apply: there is no founder or competitor list, and every question is a choosing-a-tool question. Step 4 applies: a search enters the set only when the answer names two or more products in the market. The renewal rule of §6 applies unchanged.
+Steps 1, 5 and 6 of §6 and the quotas of Table 3 do not apply. The renewal rule of §6 applies unchanged.
 
 ## 7. Missing data
 
