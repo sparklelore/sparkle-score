@@ -7,7 +7,7 @@ An open method for one number, 0 to 100: how much of the attention from Google a
 - **Whitepaper:** [WHITEPAPER.md](WHITEPAPER.md), also at [sparklelore.com/sparkle-score](https://sparklelore.com/sparkle-score)
 - **Reference implementation:** [sparkle_score.py](sparkle_score.py), Python standard library only
 - **Version 1.1** (December 2026): adds category markets (§6.1) and a weekly form (§9.1), used by the Sparkle Index
-- **Live data:** [Who AI recommends, updated daily](https://sparklelore.com/ai-picks/), scored with this method
+- **Live data:** [the Sparkle Index](https://sparklelore.com/sparkle-index), updated weekly, scored with this method
 
 ## How it works
 
@@ -35,11 +35,19 @@ Inkwell: 62  (Google 58, AI 88)
 
 This is the whitepaper's worked example (§12). Run the checks with `python -m pytest tests`.
 
+## The Sparkle Index
+
+The [Sparkle Index](https://sparklelore.com/sparkle-index) applies this method to a whole market each week: every AI visibility company on the AI marketing map (754) is scored on the same buyer questions, asked on Google, AI Overview, AI Mode, ChatGPT, Gemini and Claude.
+
+- **Data:** each week's questions, answers and scores, in [`index/`](index/) and at [sparklelore.com/sparkle-index.json](https://sparklelore.com/sparkle-index.json), under CC BY 4.0.
+- **Check it yourself:** `python reproduce_index.py index/visibility/2026-12-30.json` recomputes every score from the published answers.
+
 ## Get your own score
 
 The free check at [sparklelore.com](https://sparklelore.com/#brief) gives any website a quick Sparkle Score in about a minute. [Sparklelore](https://sparklelore.com) checks 10 to 20 questions every day and turns the biggest gaps into tasks.
 
 ## License
 
-- Code (`sparkle_score.py`, `tests/`, `examples/`): [MIT](LICENSE)
+- Code (`sparkle_score.py`, `reproduce_index.py`, `tests/`, `examples/`): [MIT](LICENSE)
+- Sparkle Index data (`index/`): [CC BY 4.0](LICENSE-CC-BY-4.0.md)
 - Whitepaper (`WHITEPAPER.md`): [CC BY 4.0](LICENSE-CC-BY-4.0.md). Reuse it, credit Sparklelore.
