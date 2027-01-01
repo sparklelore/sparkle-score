@@ -136,6 +136,8 @@ The trend is chain-linked: each daily change ΔS<sub>t</sub> is computed on Q<su
 
 In the weekly form each question is asked once a week on each engine, and week w takes the place of day t in (1). The reported score is the mean over the last four weeks. A failed answer is replaced by the previous week's answer (§7); the bootstrap (§8) resamples a week within the four-week window; chain-linking (§9) runs week to week; r<sub>q</sub> (§4) is the share of the last four weekly checks on which Google displayed an Overview. The Sparkle Index uses the weekly form.
 
+**Depth.** Each question is also read deeper than buyers see it: Google results to the 100th, and on each AI assistant one extra ask for a list of up to 100 products for the question. These readings do not change the score. They give each company its found-at place, the best place it reached in any reading: the engine and the position (for example, Google #47). A company found in no reading is reported as not found.
+
 ## 10. Exclusions
 
 A question that names a product is left out of that product's score, so no product gains attention from its own name; the other products are still scored on it. Questions added by the founder are tracked but excluded. Visits, clicks and advertising spend are not inputs. The score is never capped; blocked AI crawlers or a homepage unreadable without JavaScript are reported as a separate warning.
